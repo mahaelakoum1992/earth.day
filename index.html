@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Save the Earth 🌍</title>
+
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #c8e6c9, #e8f5e9);
+      padding-top: 60px;
+      overflow: hidden;
+    }
+
+    h1 {
+      color: #1b5e20;
+      font-size: 40px;
+      animation: fadeIn 2s ease;
+    }
+
+    p {
+      font-size: 18px;
+      color: #2e7d32;
+      margin-bottom: 30px;
+      animation: fadeIn 3s ease;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      background: linear-gradient(45deg, #43a047, #66bb6a);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    #tip {
+      margin-top: 40px;
+      font-size: 22px;
+      color: #1b5e20;
+      font-weight: bold;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: 0.5s;
+    }
+
+    #task {
+      margin-top: 15px;
+      font-size: 16px;
+      color: #33691e;
+      opacity: 0;
+      transition: 0.5s;
+    }
+
+    .leaf {
+      position: absolute;
+      font-size: 24px;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-100px) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>🌍 Save the Earth</h1>
+  <p>Click the button to get an eco-friendly tip!</p>
+
+  <button onclick="showTip()">🌱 Get Tip</button>
+
+  <div id="tip"></div>
+  <div id="task"></div>
+
+  <script>
+    const tips = [
+      "Turn off the lights when you leave the room.",
+      "Use reusable bags instead of plastic bags.",
+      "Save water by taking shorter showers.",
+      "Recycle paper, plastic, and glass.",
+      "Plant a tree and take care of it.",
+      "Use public transport or walk when possible.",
+      "Unplug devices when not in use.",
+      "Avoid wasting food.",
+      "Use less paper by working digitally.",
+      "Keep your environment clean."
+    ];
+
+    function showTip() {
+      const tipBox = document.getElementById("tip");
+      const taskBox = document.getElementById("task");
+
+      const randomIndex = Math.floor(Math.random() * tips.length);
+
+      tipBox.innerText = tips[randomIndex];
+      taskBox.innerText = "👉 Give an example of how you can apply this tip in your daily life.";
+
+      // animation
+      tipBox.style.opacity = "0";
+      taskBox.style.opacity = "0";
+
+      tipBox.style.transform = "translateY(20px)";
+
+      setTimeout(() => {
+        tipBox.style.opacity = "1";
+        tipBox.style.transform = "translateY(0)";
+        taskBox.style.opacity = "1";
+      }, 100);
+    }
+
+    function createLeaf() {
+      const leaf = document.createElement("div");
+      leaf.classList.add("leaf");
+      leaf.innerText = "🍃";
+
+      leaf.style.left = Math.random() * window.innerWidth + "px";
+      leaf.style.animationDuration = (3 + Math.random() * 5) + "s";
+
+      document.body.appendChild(leaf);
+
+      setTimeout(() => {
+        leaf.remove();
+      }, 8000);
+    }
+
+    setInterval(createLeaf, 800);
+  </script>
+
+</body>
+</html>
